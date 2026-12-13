@@ -1,4 +1,21 @@
 import { useState } from "react";
+import {
+  BarChart3,
+  Bell,
+  BookOpen,
+  Boxes,
+  FileText,
+  LayoutDashboard,
+  LogOut,
+  Package,
+  Search,
+  Settings as SettingsIcon,
+  ShoppingCart,
+  Store,
+  Truck,
+  UserCircle,
+  Users,
+} from "lucide-react";
 import "./App.css";
 import Dashboard from "./pages/Dashboard";
 import Products from "./pages/Products";
@@ -69,23 +86,29 @@ function App() {
     : allowedPages[0];
 
   const MENU_ICONS = {
-    Dashboard: "⊞",
-    Products: "📦",
-    Categories: "🏷️",
-    Customers: "👥",
-    "Smart Khata": "📒",
-    Billing: "🛒",
-    Invoices: "📄",
-    Inventory: "📋",
-    Suppliers: "🚚",
-    Reports: "📊",
-    Settings: "⚙️"
+    Dashboard: LayoutDashboard,
+    Products: Package,
+    Categories: Boxes,
+    Customers: Users,
+    "Smart Khata": BookOpen,
+    Billing: ShoppingCart,
+    Invoices: FileText,
+    Inventory: Boxes,
+    Suppliers: Truck,
+    Reports: BarChart3,
+    Settings: SettingsIcon
   };
 
   const renderPage = () => {
     switch (currentPage) {
       case "Dashboard":
-        return <Dashboard />;
+        return (
+          <Dashboard
+            onCreateSale={() => setActivePage("Billing")}
+            onViewInvoices={() => setActivePage("Invoices")}
+            onViewProducts={() => setActivePage("Products")}
+          />
+        );
       case "Products":
         return <Products />;
       case "Categories":
@@ -115,7 +138,9 @@ function App() {
     <div className="app-layout">
       <aside className="sidebar">
         <div className="brand-box">
-          <div className="brand-icon">SB</div>
+          <div className="brand-icon">
+            <Store size={22} />
+          </div>
           <div>
             <h2>SmartBiz</h2>
             <p>Business Manager</p>
@@ -125,26 +150,40 @@ function App() {
         <div className="menu-label">MAIN MENU</div>
 
         <nav className="sidebar-nav">
-          {allowedPages.map((page) => (
+          {allowedPages.filter((page) => page !== "Settings").map((page) => {
+            const Icon = MENU_ICONS[page];
+            return (
             <button
               key={page}
               type="button"
               className={`nav-item ${currentPage === page ? "active" : ""}`}
               onClick={() => setActivePage(page)}
             >
-              <span>{MENU_ICONS[page]}</span>
+              <Icon size={17} />
               <span>{page}</span>
             </button>
-          ))}
+            );
+          })}
         </nav>
 
         <div className="sidebar-footer">
+          {isAdmin && (
+            <button
+              type="button"
+              className={`nav-item ${currentPage === "Settings" ? "active" : ""}`}
+              onClick={() => setActivePage("Settings")}
+            >
+              <SettingsIcon size={17} />
+              <span>Settings</span>
+            </button>
+          )}
           <button
             type="button"
             className="nav-item logout-btn"
             onClick={handleLogout}
           >
-            Logout
+            <LogOut size={17} />
+            <span>Logout</span>
           </button>
         </div>
       </aside>
@@ -153,11 +192,28 @@ function App() {
         <header className="topbar">
           <div>
             <h3>{currentPage}</h3>
-            <p>SmartBiz Business Management System</p>
+            <p>
+              {currentPage === "Dashboard"
+                ? "Welcome back! Here's your business overview."
+                : "SmartBiz Business Management System"}
+            </p>
           </div>
-          <div className="user-badge">
-            <strong>{user.name}</strong>
-            <span>{user.role}</span>
+          <div className="topbar-actions">
+            <label className="topbar-search">
+              <Search size={16} aria-hidden="true" />
+              <input type="search" placeholder="Search anything..." aria-label="Search" />
+            </label>
+            <button className="topbar-notifications" type="button" aria-label="Notifications">
+              <Bell size={18} />
+              <span />
+            </button>
+            <div className="topbar-user">
+              <UserCircle size={32} />
+              <div>
+                <strong>{user.name}</strong>
+                <span>{user.role}</span>
+              </div>
+            </div>
           </div>
         </header>
 
