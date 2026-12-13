@@ -90,7 +90,9 @@ function Login({ onLoginSuccess }) {
     <div className="login-wrapper">
       <div className="login-card">
         <div className="login-header">
-          <div className="login-logo">SB</div>
+          <div className="login-logo">
+            <img src="/smartbiz-logo.jpg" alt="SmartBiz logo" />
+          </div>
           <h2>SmartBiz</h2>
           <p>
             {isRegisterMode

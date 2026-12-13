@@ -11,7 +11,6 @@ import {
   Search,
   Settings as SettingsIcon,
   ShoppingCart,
-  Store,
   Truck,
   UserCircle,
   Users,
@@ -139,7 +138,7 @@ function App() {
       <aside className="sidebar">
         <div className="brand-box">
           <div className="brand-icon">
-            <Store size={22} />
+            <img src="/smartbiz-logo.jpg" alt="SmartBiz logo" />
           </div>
           <div>
             <h2>SmartBiz</h2>
