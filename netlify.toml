@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Call the API through this site's own domain so the browser never makes a
+  # cross-origin request (the backend's CORS allowlist doesn't need to match).
+  VITE_API_URL = "/api"
+
+# Proxy API calls to the Flask backend on Render.
+[[redirects]]
+  from = "/api/*"
+  to = "https://smartbiz-backend-8c39.onrender.com/api/:splat"
+  status = 200
+  force = true
