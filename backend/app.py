@@ -13,7 +13,7 @@ CORS(
             "origins": [
                 "http://localhost:5174",
                 "http://127.0.0.1:5174",
-                "https://smartbiz.pratyushdutta830.workers.dev"
+                "https://smartbiz-o031.netlify.app/"
             ],
             "allow_headers": ["Content-Type", "Authorization", "X-Business-Id"]
         }
