@@ -2,7 +2,11 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "https://smartbiz-backend-z0b5.onrender.com/api",
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    (import.meta.env.DEV
+      ? "http://127.0.0.1:5000/api"
+      : "https://smartbiz-backend-8c39.onrender.com/api"),
 
   headers: {
     "Content-Type": "application/json",
