@@ -6,20 +6,18 @@ from datetime import datetime, timedelta, timezone
 
 app = Flask(__name__)
 
-CORS(
-    app,
-    resources={
-        r"/api/*": {
-            "origins": [
-                "http://localhost:5174",
-                "http://127.0.0.1:5174",
-                "https://smart-biz-web.pratyushdutta830.workers.dev/"
-            ],
-            "allow_headers": ["Content-Type", "Authorization", "X-Business-Id"]
-        }
-    },
-    supports_credentials=True
-)
+# Allow requests from your Cloudflare Workers frontend
+CORS(app, resources={
+    r"/api/*": {
+        "origins": [
+            "https://smart-biz-web.pratyushdutta830.workers.dev",
+            "http://localhost:5173",  # Optional: for local frontend testing
+            "http://localhost:3000"
+        ],
+        "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        "allow_headers": ["Content-Type", "Authorization"]
+    }
+})
 
 
 def get_business_id():
