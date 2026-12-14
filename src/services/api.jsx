@@ -6,7 +6,7 @@ const api = axios.create({
     import.meta.env.VITE_API_URL ||
     (import.meta.env.DEV
       ? "http://127.0.0.1:5000/api"
-      : "https://smartbiz-backend-8c39.onrender.com/api"),
+      : "https://smartbiz-iaow.onrender.com/api"),
 
   headers: {
     "Content-Type": "application/json",
