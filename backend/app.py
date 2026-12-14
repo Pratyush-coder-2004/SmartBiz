@@ -6,16 +6,20 @@ from datetime import datetime, timedelta, timezone
 
 app = Flask(__name__)
 
-# Allow requests from your Cloudflare Workers frontend
 CORS(app, resources={
     r"/api/*": {
         "origins": [
             "https://smart-biz-web.pratyushdutta830.workers.dev",
-            "http://localhost:5173",  # Optional: for local frontend testing
+            "http://localhost:5173",
             "http://localhost:3000"
         ],
         "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        "allow_headers": ["Content-Type", "Authorization"]
+        "allow_headers": [
+            "Content-Type",
+            "Authorization",
+            "x-business-id",
+            "X-Business-Id"
+        ]
     }
 })
 
